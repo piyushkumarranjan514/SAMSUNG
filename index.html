@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samsung Galaxy Showcase — Specs & Comparison</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --surface-2: #1a2030;
+      --text: #f3f6fc;
+      --muted: #9aa5b8;
+      --accent: #3b82f6;
+      --accent-2: #60a5fa;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 16px;
+    }
+
+    body.light {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1428a0;
+      --accent-2: #2563eb;
+      --border: rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 1.05rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; margin-bottom: 12px; }
+    .hero p { color: var(--muted); margin-bottom: 20px; max-width: 56ch; }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filters button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    input[type="search"] {
+      min-width: 240px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .badge { font-size: 0.75rem; padding: 4px 9px; border-radius: 999px; background: var(--surface-2); color: var(--accent-2); font-weight: 700; }
+    .price { font-size: 1.15rem; font-weight: 800; }
+    .specs { list-style: none; color: var(--muted); font-size: 0.9rem; display: grid; gap: 4px; }
+    .card-actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .compare-section {
+      margin-top: 40px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      overflow-x: auto;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    th { color: var(--muted); font-weight: 700; }
+
+    dialog {
+      margin: auto;
+      max-width: 540px;
+      width: calc(100% - 32px);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">SAMSUNG GALAXY SHOWCASE</div>
+      <div class="nav-actions">
+        <button id="compareJump">Compare (<span id="compareCount">0</span>/3)</button>
+        <button id="themeToggle">Toggle Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Galaxy Lineup, Specs & Side-by-Side Comparison</h1>
+        <p>Filter by series, search by chipset or model, inspect full specifications, and compare up to three Samsung Galaxy phones.</p>
+        <div class="nav-actions">
+          <button class="primary" id="compareFlagshipsBtn">Compare Flagships</button>
+          <button id="clearCompareBtn">Clear Selection</button>
+        </div>
+      </div>
+      <svg viewBox="0 0 300 180" width="100%" role="img" aria-label="Stylized Samsung Galaxy phones">
+        <rect x="35" y="16" width="76" height="148" rx="14" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+        <rect x="122" y="8" width="84" height="164" rx="16" fill="#0f172a" stroke="#60a5fa" stroke-width="2.5"/>
+        <rect x="218" y="24" width="56" height="132" rx="12" fill="#334155" stroke="#cbd5e1" stroke-width="2"/>
+        <circle cx="144" cy="34" r="6" fill="#3b82f6"/>
+        <circle cx="144" cy="52" r="6" fill="#3b82f6"/>
+        <circle cx="144" cy="70" r="6" fill="#3b82f6"/>
+      </svg>
+    </section>
+
+    <div class="controls">
+      <div class="filters" id="seriesFilters">
+        <button class="active" data-series="All">All</button>
+        <button data-series="Galaxy S Series">Galaxy S Series</button>
+        <button data-series="Galaxy Z Foldables">Galaxy Z Foldables</button>
+        <button data-series="Galaxy A Series">Galaxy A Series</button>
+      </div>
+      <input type="search" id="searchInput" placeholder="Search model, series, chipset..." />
+    </div>
+
+    <section class="grid" id="phoneGrid"></section>
+
+    <section class="compare-section" id="compareSection">
+      <h2>Side-by-Side Comparison</h2>
+      <p style="color: var(--muted); font-size: 0.9rem; margin-top: 4px;">Select up to 3 phones using "Add to Compare" on any card.</p>
+      <div id="compareTableWrap"></div>
+    </section>
+  </main>
+
+  <dialog id="specModal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 id="modalTitle"></h3>
+      <button id="closeModal">Close</button>
+    </div>
+    <div id="modalBody" style="display:grid; gap:8px; font-size:0.95rem;"></div>
+  </dialog>
+
+  <script>
+    const PHONES = [
+      { id: "s26-ultra", name: "Galaxy S26 Ultra", series: "Galaxy S Series", year: 2026, price: "$1,299", display: '6.9" QHD+ AMOLED 120Hz', chipset: "Snapdragon 8 Elite Gen 5", ram: "12GB / 16GB", camera: "200MP Main + 50MP Periscope", battery: "5,000 mAh" },
+      { id: "s25-ultra", name: "Galaxy S25 Ultra", series: "Galaxy S Series", year: 2025, price: "$1,299", display: '6.9" QHD+ AMOLED 120Hz', chipset: "Snapdragon 8 Elite", ram: "12GB", camera: "200MP Main + 50MP UW", battery: "5,000 mAh" },
+      { id: "s25-plus", name: "Galaxy S25+", series: "Galaxy S Series", year: 2025, price: "$999", display: '6.7" QHD+ AMOLED 120Hz', chipset: "Snapdragon 8 Elite", ram: "12GB", camera: "50MP Main + 3x Tele", battery: "4,900 mAh" },
+      { id: "s25", name: "Galaxy S25", series: "Galaxy S Series", year: 2025, price: "$799", display: '6.2" FHD+ AMOLED 120Hz', chipset: "Snapdragon 8 Elite", ram: "12GB", camera: "50MP Main + 3x Tele", battery: "4,000 mAh" },
+      { id: "z-fold-7", name: "Galaxy Z Fold 7", series: "Galaxy Z Foldables", year: 2025, price: "$1,899", display: '8.0" Foldable AMOLED 120Hz', chipset: "Snapdragon 8 Elite", ram: "12GB / 16GB", camera: "200MP Main + Fold Cam", battery: "4,400 mAh" },
+      { id: "z-flip-7", name: "Galaxy Z Flip 7", series: "Galaxy Z Foldables", year: 2025, price: "$1,099", display: '6.9" Main + Cover AMOLED', chipset: "Exynos 2500", ram: "12GB", camera: "50MP Dual Camera", battery: "4,300 mAh" },
+      { id: "a56-5g", name: "Galaxy A56 5G", series: "Galaxy A Series", year: 2025, price: "$499", display: '6.7" FHD+ Super AMOLED 120Hz', chipset: "Exynos 1580", ram: "8GB / 12GB", camera: "50MP OIS Triple", battery: "5,000 mAh" },
+      { id: "a36-5g", name: "Galaxy A36 5G", series: "Galaxy A Series", year: 2025, price: "$399", display: '6.7" FHD+ Super AMOLED 120Hz', chipset: "Snapdragon 6 Gen 3", ram: "6GB / 8GB", camera: "50MP OIS Main", battery: "5,000 mAh" },
+      { id: "s24-fe", name: "Galaxy S24 FE", series: "Galaxy S Series", year: 2024, price: "$649", display: '6.7" FHD+ AMOLED 120Hz', chipset: "Exynos 2400e", ram: "8GB", camera: "50MP Main + 3x Tele", battery: "4,700 mAh" }
+    ];
+
+    let activeSeries = "All";
+    let searchQuery = "";
+    let comparedIds = ["s26-ultra", "s25-ultra"];
+
+    const grid = document.getElementById("phoneGrid");
+    const compareCount = document.getElementById("compareCount");
+    const compareTableWrap = document.getElementById("compareTableWrap");
+    const specModal = document.getElementById("specModal");
+
+    function renderGrid() {
+      const filtered = PHONES.filter((p) => {
+        const matchesSeries = activeSeries === "All" || p.series === activeSeries;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesQuery = !q || [p.name, p.series, p.chipset, String(p.year)].some((v) => v.toLowerCase().includes(q));
+        return matchesSeries && matchesQuery;
+      });
+
+      grid.innerHTML = filtered.map((phone) => {
+        const isCompared = comparedIds.includes(phone.id);
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <span class="badge">${phone.series} · ${phone.year}</span>
+                <h3 style="margin-top:8px;">${phone.name}</h3>
+              </div>
+              <div class="price">${phone.price}</div>
+            </div>
+            <ul class="specs">
+              <li><strong>Display:</strong> ${phone.display}</li>
+              <li><strong>Chipset:</strong> ${phone.chipset}</li>
+              <li><strong>RAM:</strong> ${phone.ram}</li>
+              <li><strong>Camera:</strong> ${phone.camera}</li>
+              <li><strong>Battery:</strong> ${phone.battery}</li>
+            </ul>
+            <div class="card-actions">
+              <button onclick="openSpecs('${phone.id}')">View Full Specs</button>
+              <button class="${isCompared ? 'primary' : ''}" onclick="toggleCompare('${phone.id}')">
+                ${isCompared ? 'Selected' : 'Add to Compare'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("") || `<p style="color:var(--muted);">No matching Galaxy devices found.</p>`;
+    }
+
+    function renderCompare() {
+      compareCount.textContent = comparedIds.length;
+      const selected = PHONES.filter((p) => comparedIds.includes(p.id));
+      if (!selected.length) {
+        compareTableWrap.innerHTML = `<p style="color:var(--muted); margin-top:10px;">No devices selected.</p>`;
+        return;
+      }
+
+      const rows = [
+        ["Series", (p) => p.series],
+        ["Release Year", (p) => p.year],
+        ["Price", (p) => p.price],
+        ["Display", (p) => p.display],
+        ["Chipset", (p) => p.chipset],
+        ["RAM", (p) => p.ram],
+        ["Camera", (p) => p.camera],
+        ["Battery", (p) => p.battery]
+      ];
+
+      compareTableWrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Spec</th>
+              ${selected.map((p) => `<th>${p.name}</th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(([label, getter]) => `
+              <tr>
+                <td><strong>${label}</strong></td>
+                ${selected.map((p) => `<td>${getter(p)}</td>`).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    window.toggleCompare = function(id) {
+      if (comparedIds.includes(id)) {
+        comparedIds = comparedIds.filter((item) => item !== id);
+      } else {
+        if (comparedIds.length >= 3) comparedIds.shift();
+        comparedIds.push(id);
+      }
+      renderGrid();
+      renderCompare();
+    };
+
+    window.openSpecs = function(id) {
+      const phone = PHONES.find((p) => p.id === id);
+      if (!phone) return;
+      document.getElementById("modalTitle").textContent = `${phone.name} (${phone.price})`;
+      document.getElementById("modalBody").innerHTML = `
+        <div><strong>Series:</strong> ${phone.series}</div>
+        <div><strong>Release Year:</strong> ${phone.year}</div>
+        <div><strong>Display:</strong> ${phone.display}</div>
+        <div><strong>Chipset:</strong> ${phone.chipset}</div>
+        <div><strong>RAM:</strong> ${phone.ram}</div>
+        <div><strong>Camera:</strong> ${phone.camera}</div>
+        <div><strong>Battery:</strong> ${phone.battery}</div>
+      `;
+      specModal.showModal();
+    };
+
+    document.getElementById("closeModal").addEventListener("click", () => specModal.close());
+    document.getElementById("themeToggle").addEventListener("click", () => document.body.classList.toggle("light"));
+    document.getElementById("compareJump").addEventListener("click", () => document.getElementById("compareSection").scrollIntoView({ behavior: "smooth" }));
+    document.getElementById("compareFlagshipsBtn").addEventListener("click", () => {
+      comparedIds = ["s26-ultra", "s25-ultra", "z-fold-7"];
+      renderGrid();
+      renderCompare();
+      document.getElementById("compareSection").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("clearCompareBtn").addEventListener("click", () => {
+      comparedIds = [];
+      renderGrid();
+      renderCompare();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderGrid();
+    });
+
+    document.querySelectorAll("#seriesFilters button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#seriesFilters button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeSeries = btn.dataset.series;
+        renderGrid();
+      });
+    });
+
+    renderGrid();
+    renderCompare();
+  </script>
+</body>
+</html>
